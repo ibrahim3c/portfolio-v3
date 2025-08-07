@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahim Hany Ibrahim - Junior .NET Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'space': ['Space Grotesk', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#0f0f23',
+                            100: '#1a1a2e',
+                            200: '#16213e',
+                            300: '#0f3460',
+                            400: '#533483',
+                            500: '#e94560',
+                            600: '#f39c12',
+                            700: '#00d4aa',
+                            800: '#ff6b6b',
+                            900: '#4ecdc4',
+                        },
+                        neon: {
+                            blue: '#00f5ff',
+                            purple: '#bf00ff',
+                            pink: '#ff0080',
+                            green: '#00ff88',
+                            yellow: '#ffff00',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'matrix': 'matrix 20s linear infinite',
+                        'typewriter': 'typewriter 4s steps(40) 1s 1 normal both',
+                        'blink': 'blink 1s infinite',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'slide-left': 'slideLeft 0.8s ease-out',
+                        'slide-right': 'slideRight 0.8s ease-out',
+                        'pulse-neon': 'pulseNeon 2s ease-in-out infinite',
+                        'rotate-3d': 'rotate3d 10s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="font-space bg-gray-900 text-white overflow-x-hidden">
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900"></div>
+        <div class="matrix-bg"></div>
+        <div class="geometric-shapes"></div>
+        <canvas id="particles-canvas" class="absolute inset-0"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900/80 backdrop-blur-xl z-50 border-b border-neon-blue/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold font-mono">
+                    <span class="text-neon-blue glow-text">&lt;</span>
+                    <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Ibrahim</span>
+                    <span class="text-neon-blue glow-text">/&gt;</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link" data-text="Home">Home</a>
+                    <a href="#about" class="nav-link" data-text="About">About</a>
+                    <a href="#services" class="nav-link" data-text="Services">Services</a>
+                    <a href="#projects" class="nav-link" data-text="Projects">Projects</a>
+                    <a href="#skills" class="nav-link" data-text="Skills">Skills</a>
+                    <a href="#testimonials" class="nav-link" data-text="Testimonials">Testimonials</a>
+                    <a href="#contact" class="nav-link" data-text="Contact">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-all duration-300 border border-neon-blue/30 hover:border-neon-blue/60">
+                        <i class="fas fa-sun text-neon-yellow"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-neon-blue">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/95 backdrop-blur-xl border-t border-neon-blue/20">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 nav-link">Home</a>
+                <a href="#about" class="block py-2 nav-link">About</a>
+                <a href="#services" class="block py-2 nav-link">Services</a>
+                <a href="#projects" class="block py-2 nav-link">Projects</a>
+                <a href="#skills" class="block py-2 nav-link">Skills</a>
+                <a href="#testimonials" class="block py-2 nav-link">Testimonials</a>
+                <a href="#contact" class="block py-2 nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative z-10">
+        <div class="text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="hero-content">
+                <!-- Terminal Window -->
+                <div class="terminal-window mb-12 animate-slide-up">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="terminal-button bg-red-500"></span>
+                            <span class="terminal-button bg-yellow-500"></span>
+                            <span class="terminal-button bg-green-500"></span>
+                        </div>
+                        <div class="terminal-title">ibrahim@portfolio:~$</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line">
+                            <span class="text-neon-green">$</span>
+                            <span class="font-mono text-sm">whoami</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="text-neon-blue typing-animation">Ibrahim Hany Ibrahim - Junior .NET Developer</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="text-neon-green">$</span>
+                            <span class="font-mono text-sm">cat skills.txt</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="text-neon-purple typing-animation-delay">ASP.NET Core | C# | JavaScript | SQL Server | Angular</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="text-neon-green">$</span>
+                            <span class="font-mono text-sm">echo "Let's build something amazing!"</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="text-neon-yellow typing-animation-delay-2">Let's build something amazing!</span>
+                        </div>
+                        <div class="terminal-cursor">_</div>
+                    </div>
+                </div>
+
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 animate-slide-up">
+                    <span class="glitch-text" data-text="IBRAHIM">IBRAHIM</span>
+                </h1>
+                <h2 class="text-2xl md:text-4xl font-mono text-neon-blue mb-8 animate-slide-up glow-text">
+                    &lt; Junior .NET Developer /&gt;
+                </h2>
+                <p class="text-lg md:text-xl text-gray-300 mb-12 max-w-3xl mx-auto animate-slide-up leading-relaxed">
+                    Crafting <span class="text-neon-green font-semibold">scalable web applications</span> and 
+                    <span class="text-neon-purple font-semibold">secure APIs</span> with modern .NET technologies. 
+                    Passionate about clean code and innovative solutions.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center animate-slide-up">
+                    <a href="#projects" class="btn-neon btn-neon-blue">
+                        <i class="fas fa-rocket mr-2"></i>
+                        <span>Explore Projects</span>
+                        <div class="btn-glow"></div>
+                    </a>
+                    <a href="#contact" class="btn-neon btn-neon-purple">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        <span>Get In Touch</span>
+                        <div class="btn-glow"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="scroll-indicator-custom">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title-neon">
+                    <span class="glitch-text" data-text="ABOUT ME">ABOUT ME</span>
+                </h2>
+                <div class="neon-line"></div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Profile Card -->
+                <div class="relative animate-slide-left">
+                    <div class="profile-card">
+                        <div class="profile-card-inner">
+                            <div class="profile-avatar">
+                                <div class="avatar-ring"></div>
+                                <div class="avatar-content">
+                                    <img src="images/image.jpg" 
+                                         alt="Ibrahim Hany Ibrahim - Junior .NET Developer" 
+                                         class="profile-image">
+                                </div>
+                                <div class="avatar-status">
+                                    <div class="status-dot"></div>
+                                    <span class="status-text">Available for work</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">1</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">10+</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">5+</div>
+                                <div class="stat-label">Technologies</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="animate-slide-right">
+                    <div class="about-content">
+                        <h3 class="text-4xl font-bold mb-6 text-neon-blue glow-text">
+                            Hello, I'm Ibrahim! 👋
+                        </h3>
+                        <div class="code-block mb-8">
+                            <div class="code-header">
+                                <span class="code-lang">C#</span>
+                            </div>
+                            <div class="code-content">
+                                <pre class="font-mono text-sm"><code><span class="text-neon-purple">public class</span> <span class="text-neon-yellow">Developer</span>
+{
+    <span class="text-neon-purple">public string</span> <span class="text-white">Name</span> { <span class="text-neon-purple">get</span>; <span class="text-neon-purple">set</span>; } = <span class="text-neon-green">"Ibrahim Hany"</span>;
+    <span class="text-neon-purple">public string</span> <span class="text-white">Role</span> { <span class="text-neon-purple">get</span>; <span class="text-neon-purple">set</span>; } = <span class="text-neon-green">".NET Developer"</span>;
+    <span class="text-neon-purple">public string[]</span> <span class="text-white">Skills</span> { <span class="text-neon-purple">get</span>; <span class="text-neon-purple">set</span>; } = 
+    {
+        <span class="text-neon-green">"ASP.NET Core"</span>, <span class="text-neon-green">"C#"</span>, <span class="text-neon-green">"JavaScript"</span>,
+        <span class="text-neon-green">"SQL Server"</span>, <span class="text-neon-green">"Angular"</span>
+    };
+}</code></pre>
+                            </div>
+                        </div>
+                        <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                            Computer engineering student with practical experience in developing web applications using .NET technologies. 
+                            I'm focused on building <span class="text-neon-green font-semibold">maintainable code</span>, 
+                            <span class="text-neon-purple font-semibold">secure systems</span>, and 
+                            <span class="text-neon-blue font-semibold">structured APIs</span>.
+                        </p>
+                        
+                        <div class="info-cards grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                            <div class="info-card">
+                                <i class="fas fa-graduation-cap text-neon-blue text-2xl mb-3"></i>
+                                <h4 class="font-semibold text-lg mb-2">Education</h4>
+                                <p class="text-gray-400">Kafrelsheikh University</p>
+                                <p class="text-gray-400">Computer Engineering</p>
+                                <p class="text-neon-green font-mono">2021 - 2026</p>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-map-marker-alt text-neon-purple text-2xl mb-3"></i>
+                                <h4 class="font-semibold text-lg mb-2">Location</h4>
+                                <p class="text-gray-400">Egypt</p>
+                                <p class="text-neon-yellow font-mono">GMT+2</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links flex space-x-4">
+                            <a href="https://linkedin.com/in/ibrahim-hany-a9504721a" target="_blank" class="social-link-neon linkedin">
+                                <i class="fab fa-linkedin"></i>
+                                <span class="social-tooltip">LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/ibrahim3c" target="_blank" class="social-link-neon github">
+                                <i class="fab fa-github"></i>
+                                <span class="social-tooltip">GitHub</span>
+                            </a>
+                            <a href="mailto:ihanybusiness@gmail.com" class="social-link-neon email">
+                                <i class="fas fa-envelope"></i>
+                                <span class="social-tooltip">Email</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title-neon">
+                    <span class="glitch-text" data-text="SERVICES">SERVICES</span>
+                </h2>
+                <div class="neon-line"></div>
+                <p class="text-gray-400 mt-6 text-lg">What I can do for you</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Web Development Service -->
+                <div class="service-card-neon animate-slide-up">
+                    <div class="service-icon">
+                        <i class="fas fa-code text-4xl text-neon-blue"></i>
+                    </div>
+                    <h3 class="service-title">Web Development</h3>
+                    <p class="service-description">
+                        Full-stack web applications using ASP.NET Core, MVC, and modern frontend technologies. 
+                        Clean, scalable, and maintainable code following best practices.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check text-neon-green"></i> Responsive Design</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Database Integration</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Performance Optimization</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Cross-browser Compatibility</li>
+                    </ul>
+                    <div class="service-price">
+                        <span class="price-from">Starting from</span>
+                        <span class="price-amount">$10</span>
+                    </div>
+                </div>
+
+                <!-- API Development Service -->
+                <div class="service-card-neon animate-slide-up">
+                    <div class="service-icon">
+                        <i class="fas fa-server text-4xl text-neon-purple"></i>
+                    </div>
+                    <h3 class="service-title">API Development</h3>
+                    <p class="service-description">
+                        RESTful APIs with ASP.NET Core, JWT authentication, comprehensive security features, 
+                        and detailed documentation for seamless integration.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check text-neon-green"></i> JWT Authentication</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Rate Limiting</li>
+                        <li><i class="fas fa-check text-neon-green"></i> API Documentation</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Error Handling</li>
+                    </ul>
+                    <div class="service-price">
+                        <span class="price-from">Starting from</span>
+                        <span class="price-amount">$8</span>
+                    </div>
+                </div>
+
+                <!-- Database Design Service -->
+                <div class="service-card-neon animate-slide-up">
+                    <div class="service-icon">
+                        <i class="fas fa-database text-4xl text-neon-green"></i>
+                    </div>
+                    <h3 class="service-title">Database Design</h3>
+                    <p class="service-description">
+                        Efficient database architecture using SQL Server, Entity Framework Core, 
+                        with optimized queries and proper indexing strategies.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check text-neon-green"></i> Schema Design</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Query Optimization</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Data Migration</li>
+                        <li><i class="fas fa-check text-neon-green"></i> Backup Strategies</li>
+                    </ul>
+                    <div class="service-price">
+                        <span class="price-from">Starting from</span>
+                        <span class="price-amount">$10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title-neon">
+                    <span class="glitch-text" data-text="FEATURED PROJECTS">FEATURED PROJECTS</span>
+                </h2>
+                <div class="neon-line"></div>
+                <p class="text-gray-400 mt-6 text-lg">Showcasing my latest work and technical expertise</p>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Electro Shop Project -->
+                <div class="project-card-neon animate-slide-up">
+                    <div class="project-card-inner">
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <i class="fas fa-shopping-cart text-4xl text-neon-blue"></i>
+                            </div>
+                            <div class="project-status">
+                                <span class="status-badge live">Live</span>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Electro Shop</h3>
+                            <p class="project-description">
+                                High-performance electronics e-commerce platform serving 500+ products with N-Tier architecture for improved scalability.
+                            </p>
+                            
+                            <div class="project-features">
+                                <h4 class="features-title">Key Features:</h4>
+                                <ul class="features-list">
+                                    <li><i class="fas fa-check text-neon-green"></i> Repository Pattern & Unit of Work</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> Admin Dashboard with CRUD operations</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> Stripe payment gateway integration</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> Role-based access control</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> Server-side pagination</li>
+                                </ul>
+                            </div>
+
+                            <div class="project-tech">
+                                <span class="tech-tag-neon">ASP.NET Core MVC</span>
+                                <span class="tech-tag-neon">EF Core</span>
+                                <span class="tech-tag-neon">SQL Server</span>
+                                <span class="tech-tag-neon">Bootstrap</span>
+                                <span class="tech-tag-neon">jQuery</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="#" target="_blank" class="btn-project btn-project-primary">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                                <a href="https://github.com/ibrahim3c/ElectroShopMVC" target="_blank" class="btn-project btn-project-secondary">
+                                    <i class="fab fa-github"></i>
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DVLD API Project -->
+                <div class="project-card-neon animate-slide-up">
+                    <div class="project-card-inner">
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <i class="fas fa-id-card text-4xl text-neon-purple"></i>
+                            </div>
+                            <div class="project-status">
+                                <span class="status-badge development">In Development</span>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">DVLD API</h3>
+                            <p class="project-description">
+                                REST API built with ASP.NET Core to manage licensing services for drivers and vehicles with comprehensive security features.
+                            </p>
+                            
+                            <div class="project-features">
+                                <h4 class="features-title">Key Features:</h4>
+                                <ul class="features-list">
+                                    <li><i class="fas fa-check text-neon-green"></i> JWT authentication with refresh tokens</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> Role-based access control (RBAC)</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> Data caching for improved performance</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> Rate limiting and health endpoints</li>
+                                    <li><i class="fas fa-check text-neon-green"></i> SendGrid & Twilio integrations</li>
+                                </ul>
+                            </div>
+
+                            <div class="project-tech">
+                                <span class="tech-tag-neon">ASP.NET Core API</span>
+                                <span class="tech-tag-neon">JWT</span>
+                                <span class="tech-tag-neon">EF Core</span>
+                                <span class="tech-tag-neon">SQL Server</span>
+                                <span class="tech-tag-neon">Serilog</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a href="https://dvldweb.runasp.net/swagger/index.html" target="_blank" class="btn-project btn-project-primary">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>API Docs</span>
+                                </a>
+                                <a href="https://github.com/ibrahim3c/DVLD_Api" target="_blank" class="btn-project btn-project-secondary">
+                                    <i class="fab fa-github"></i>
+                                    <span>Source Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title-neon">
+                    <span class="glitch-text" data-text="TECHNICAL SKILLS">TECHNICAL SKILLS</span>
+                </h2>
+                <div class="neon-line"></div>
+            </div>
+            
+            <div class="skills-container">
+                <!-- Programming Languages -->
+                <div class="skill-category-neon animate-slide-up">
+                    <div class="skill-header">
+                        <i class="fas fa-code text-4xl text-neon-blue mb-4"></i>
+                        <h3 class="skill-category-title">Programming Languages</h3>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-microsoft text-neon-blue"></i>
+                            </div>
+                            <span class="skill-name">C#</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-js-square text-neon-yellow"></i>
+                            </div>
+                            <span class="skill-name">JavaScript</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-js-square text-neon-blue"></i>
+                            </div>
+                            <span class="skill-name">TypeScript</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-python text-neon-green"></i>
+                            </div>
+                            <span class="skill-name">Python</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-code text-neon-purple"></i>
+                            </div>
+                            <span class="skill-name">C++</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="70"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frontend Technologies -->
+                <div class="skill-category-neon animate-slide-up">
+                    <div class="skill-header">
+                        <i class="fas fa-palette text-4xl text-neon-purple mb-4"></i>
+                        <h3 class="skill-category-title">Frontend</h3>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-html5 text-neon-orange"></i>
+                            </div>
+                            <span class="skill-name">HTML/CSS</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="95"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-bootstrap text-neon-purple"></i>
+                            </div>
+                            <span class="skill-name">Bootstrap</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-js-square text-neon-yellow"></i>
+                            </div>
+                            <span class="skill-name">jQuery</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-sass text-neon-pink"></i>
+                            </div>
+                            <span class="skill-name">Sass</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-angular text-neon-red"></i>
+                            </div>
+                            <span class="skill-name">Angular</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="75"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Technologies -->
+                <div class="skill-category-neon animate-slide-up">
+                    <div class="skill-header">
+                        <i class="fas fa-server text-4xl text-neon-green mb-4"></i>
+                        <h3 class="skill-category-title">Backend</h3>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-microsoft text-neon-blue"></i>
+                            </div>
+                            <span class="skill-name">ASP.NET Core MVC</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-api text-neon-purple"></i>
+                            </div>
+                            <span class="skill-name">ASP.NET Core API</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-database text-neon-green"></i>
+                            </div>
+                            <span class="skill-name">EF Core</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-search text-neon-yellow"></i>
+                            </div>
+                            <span class="skill-name">LINQ</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-plug text-neon-orange"></i>
+                            </div>
+                            <span class="skill-name">ADO.NET</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Others -->
+                <div class="skill-category-neon animate-slide-up">
+                    <div class="skill-header">
+                        <i class="fas fa-tools text-4xl text-neon-yellow mb-4"></i>
+                        <h3 class="skill-category-title">Tools & Others</h3>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-database text-neon-blue"></i>
+                            </div>
+                            <span class="skill-name">SQL Server</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-memory text-neon-red"></i>
+                            </div>
+                            <span class="skill-name">Redis</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fab fa-git-alt text-neon-orange"></i>
+                            </div>
+                            <span class="skill-name">Git & GitHub</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-puzzle-piece text-neon-purple"></i>
+                            </div>
+                            <span class="skill-name">Design Patterns</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-neon">
+                            <div class="skill-icon">
+                                <i class="fas fa-desktop text-neon-green"></i>
+                            </div>
+                            <span class="skill-name">WinForms</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title-neon">
+                    <span class="glitch-text" data-text="TESTIMONIALS">TESTIMONIALS</span>
+                </h2>
+                <div class="neon-line"></div>
+                <p class="text-gray-400 mt-6 text-lg">What clients say about my work</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card-neon animate-slide-up">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left text-neon-blue"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Ibrahim delivered an exceptional e-commerce platform that exceeded our expectations. 
+                            His attention to detail and technical expertise made the entire process smooth and efficient."
+                        </p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user text-neon-blue"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4 class="author-name">Sarah Johnson</h4>
+                            <p class="author-title">CEO, TechStart Solutions</p>
+                            <p class="author-company">E-commerce Platform</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card-neon animate-slide-up">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left text-neon-purple"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "The API Ibrahim developed for our mobile app is robust, secure, and well-documented. 
+                            His understanding of modern development practices is impressive."
+                        </p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user text-neon-purple"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4 class="author-name">Michael Chen</h4>
+                            <p class="author-title">CTO, InnovateLab</p>
+                            <p class="author-company">API Development</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card-neon animate-slide-up">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left text-neon-green"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Working with Ibrahim was a pleasure. He transformed our complex requirements into 
+                            a clean, efficient solution. Highly recommended for any .NET development project."
+                        </p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                            <i class="fas fa-star text-neon-yellow"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user text-neon-green"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4 class="author-name">Emily Rodriguez</h4>
+                            <p class="author-title">Project Manager, DevCorp</p>
+                            <p class="author-company">Web Application</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title-neon">
+                    <span class="glitch-text" data-text="GET IN TOUCH">GET IN TOUCH</span>
+                </h2>
+                <div class="neon-line"></div>
+                <p class="text-gray-400 mt-6 text-lg max-w-2xl mx-auto">
+                    Ready to collaborate on your next project? Let's create something amazing together!
+                </p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info animate-slide-left">
+                    <div class="contact-card-neon">
+                        <div class="contact-header">
+                            <h3 class="text-2xl font-bold text-neon-blue mb-4">Let's Connect</h3>
+                            <p class="text-gray-400 mb-8">
+                                I'm always open to discussing new opportunities and interesting projects.
+                            </p>
+                        </div>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope text-neon-blue"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4 class="contact-title">Email</h4>
+                                    <a href="mailto:ihanybusiness@gmail.com" class="contact-link">
+                                        ihanybusiness@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone text-neon-green"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4 class="contact-title">Phone</h4>
+                                    <a href="tel:+201066952678" class="contact-link">
+                                        +201066952678
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt text-neon-purple"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4 class="contact-title">Location</h4>
+                                    <span class="contact-text">Egypt (GMT+2)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links-contact">
+                            <a href="https://linkedin.com/in/ibrahim-hany-a9504721a" target="_blank" class="social-link-contact linkedin">
+                                <i class="fab fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/ibrahim3c" target="_blank" class="social-link-contact github">
+                                <i class="fab fa-github"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container animate-slide-right">
+                    <form class="contact-form-neon" id="contact-form">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" id="name" name="name" class="form-input" required>
+                            <div class="form-border"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                            <div class="form-border"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-input" required>
+                            <div class="form-border"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" rows="5" class="form-input form-textarea" required></textarea>
+                            <div class="form-border"></div>
+                        </div>
+                        
+                        <button type="submit" class="btn-neon btn-neon-green form-submit">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            <span>Send Message</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 relative z-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="footer-logo mb-6">
+                    <span class="text-3xl font-bold font-mono">
+                        <span class="text-neon-blue glow-text">&lt;</span>
+                        <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">Ibrahim</span>
+                        <span class="text-neon-blue glow-text">/&gt;</span>
+                    </span>
+                </div>
+                <p class="text-gray-400 mb-4">
+                    &copy; 2024 Ibrahim Hany Ibrahim. All rights reserved.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
